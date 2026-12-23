@@ -1,3 +1,4 @@
+
 name: RONY MUSIC APK Build
 
 on:
@@ -30,7 +31,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-            - name: Build APK
+      - name: Build APK
         env:
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
