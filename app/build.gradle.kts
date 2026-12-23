@@ -1,17 +1,31 @@
+
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
 android {
     namespace = "com.ronymusic.player"
     compileSdk = 35
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.ronymusic.player"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        }
+
+        buildConfigField(
+            "String",
+            "JAMENDO_CLIENT_ID",
+            "\"${System.getenv("JAMENDO_CLIENT_ID") ?: ""}\""
+        )
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -22,6 +36,7 @@ android {
         jvmTarget = "17"
     }
 }
+
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
